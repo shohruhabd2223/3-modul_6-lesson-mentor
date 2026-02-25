@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Guide - 6-dars: Media bilan ishlash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; }
+        .glass-header { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0, 209, 209, 0.2); }
+        .timeline-line { position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #00D1D1 0%, #334155 100%); z-index: 0; }
+        .task-card { transition: all 0.3s ease; border: 1px solid #334155; position: relative; z-index: 10; background: #1E293B; }
+        .task-card:hover { transform: translateX(8px); border-color: #00D1D1; box-shadow: 0 0 20px rgba(0, 209, 209, 0.1); }
+        .task-done { opacity: 0.5; filter: grayscale(0.8); }
+        .code-inline { font-family: 'Fira Code', monospace; background: #000; padding: 2px 6px; border-radius: 4px; color: #00D1D1; font-size: 0.85em; }
+        .mentor-tip { border-left: 4px solid #00D1D1; background: rgba(0, 209, 209, 0.05); }
+        .step-num { width: 32px; height: 32px; background: #0F172A; border: 2px solid #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 10; font-size: 12px; font-weight: bold; position: absolute; left: -42px; }
+
+        /* PDP Logo Style */
+        .pdp-logo-circle { width: 40px; height: 40px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(0,209,209,0.3); }
+        .pdp-logo-icon { width: 24px; height: 12px; background: #0F172A; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 1.5px; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navbar -->
+    <header class="glass-header fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#00D1D1] flex items-center justify-center text-[#0F172A] font-bold shadow-[0_0_10px_rgba(0,209,209,0.2)]">
+                <i class="fas fa-chalkboard-teacher text-sm"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white leading-none text-sm md:text-base">Mentor<span class="text-[#00D1D1]">Guide</span></h1>
+                <p class="text-[10px] text-gray-400 uppercase tracking-widest">6-dars: Media bilan ishlash</p>
+            </div>
+        </div>
+
+        <!-- PDP Junior Logo on the Right -->
+        <div class="flex items-center gap-3">
+            <div class="hidden md:flex flex-col text-right leading-none">
+                <span class="text-lg font-black text-white tracking-tighter">PDP</span>
+                <span class="text-[10px] font-bold text-[#00D1D1] uppercase tracking-tighter">Junior</span>
+            </div>
+            <div class="pdp-logo-circle">
+                <div class="pdp-logo-icon">
+                    <span class="text-[#00D1D1] font-bold text-[7px] mt-[-1px]">&gt;</span>
+                    <span class="w-1.5 h-[1.5px] bg-[#00D1D1] rounded-full"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-12 px-4 md:px-8 max-w-4xl mx-auto w-full">
+
+        <!-- Lesson Objectives -->
+        <section class="mb-12">
+            <div class="bg-gradient-to-r from-[#1E293B] to-[#0F172A] p-6 rounded-2xl border border-blue-500/20 shadow-xl">
+                <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fas fa-bullseye text-[#00D1D1]"></i> Dars Maqsadlari
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex gap-3 text-sm text-gray-300">
+                        <i class="fas fa-check-circle text-pdp-cyan mt-1"></i>
+                        <span>Kompyuterdagi fayllarni <code>FSInputFile</code> yordamida bot orqali jo'natish.</span>
+                    </div>
+                    <div class="flex gap-3 text-sm text-gray-300">
+                        <i class="fas fa-check-circle text-pdp-cyan mt-1"></i>
+                        <span>Manzil (Location) va Kontaktlarni (Contact) jo'natish va qabul qilish.</span>
+                    </div>
+                    <div class="flex gap-3 text-sm text-gray-300">
+                        <i class="fas fa-check-circle text-pdp-cyan mt-1"></i>
+                        <span>Default Keyboard'da so'rovchi (Request) tugmalar mantiqini o'rganish.</span>
+                    </div>
+                    <div class="flex gap-3 text-sm text-gray-300">
+                        <i class="fas fa-check-circle text-pdp-cyan mt-1"></i>
+                        <span>Tashqi kutubxona (Google Translate API) bilan ishlashni o'rganish.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <div class="relative pl-8">
+            <div class="timeline-line"></div>
+
+            <!-- Block 1: Homework -->
+            <div class="mb-10 relative">
+                <div class="step-num text-[#00D1D1]">1</div>
+                <div class="task-card p-5 rounded-xl cursor-pointer" onclick="this.classList.toggle('task-done')">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-white uppercase text-xs tracking-wider">1. Uyga vazifani tekshirish</h3>
+                        <span class="bg-blue-500/20 text-blue-400 text-[10px] font-bold px-2 py-1 rounded">10 daqiqa</span>
+                    </div>
+                    <div class="text-sm text-gray-400">
+                        <p class="mb-2">O'tgan darsdagi "My Portfolio Bot" vazifasini tekshiring:</p>
+                        <ul class="list-disc list-inside space-y-1 text-xs">
+                            <li>Asosiy menyudan "About me" yoki "Media" bo'limlariga o'tish to'g'ri ishlaganmi?</li>
+                            <li>Tugmalarda <b>URL linklar</b> biriktirilganini tekshiring.</li>
+                            <li>Har bir ichki menyudagi "Back" tugmasi asosiy menyuga qaytarayotganiga alohida e'tibor bering.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 2: Part 1 -->
+            <div class="mb-10 relative">
+                <div class="step-num text-[#00D1D1]">2</div>
+                <div class="task-card p-5 rounded-xl cursor-pointer" onclick="this.classList.toggle('task-done')">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-white uppercase text-xs tracking-wider">2. Slayd bo'yicha mavzuni o'tish</h3>
+                        <span class="bg-[#00D1D1]/20 text-[#00D1D1] text-[10px] font-bold px-2 py-1 rounded">35 daqiqa</span>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-xs text-gray-400">O'quvchilarga <code class="code-inline">on_startup</code> funksiyasini tushuntiring. Shundan so'ng, lokal fayllar (rasm, video, musiqa, document) qanday qilib Telegram'ga yuborilishini ko'rsating.</p>
+                        <div class="mentor-tip p-3">
+                            <span class="text-[#00D1D1] font-bold text-[10px] block mb-1">MUHIM QISM (FSInputFile):</span>
+                            <p class="text-[11px] italic text-gray-400">Bot kompyuterdagi faylni to'g'ridan-to'g'ri yubora olmaydi. Faylni avval o'qib olish (tayyorlash) uchun <code class="text-white">FSInputFile("nomi.jpg")</code> dan foydalanish shartligini tushuntiring.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 3: Break -->
+            <div class="mb-10 relative">
+                <div class="step-num text-orange-400 border-orange-400">3</div>
+                <div class="task-card bg-orange-500/5 border-orange-500/20 p-4 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-coffee text-orange-400"></i>
+                        <span class="text-sm font-bold text-orange-200 uppercase">Qisqa Tanaffus</span>
+                    </div>
+                    <span class="bg-orange-500/20 text-orange-400 text-[10px] font-bold px-2 py-1 rounded">5 daqiqa</span>
+                </div>
+            </div>
+
+            <!-- Block 4: Part 2 -->
+            <div class="mb-10 relative">
+                <div class="step-num text-[#00D1D1]">4</div>
+                <div class="task-card p-5 rounded-xl cursor-pointer" onclick="this.classList.toggle('task-done')">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-white uppercase text-xs tracking-wider">4. Mavzuni qolganini tushuntirish</h3>
+                        <span class="bg-[#00D1D1]/20 text-[#00D1D1] text-[10px] font-bold px-2 py-1 rounded">30 daqiqa</span>
+                    </div>
+                    <div class="space-y-4 text-xs text-gray-400">
+                        <p><strong class="text-white">Kontakt, Manzil va Tarjimon:</strong> Foydalanuvchidan telefon raqami va manzil so'rash usullarini (<code class="code-inline">request_contact</code>, <code class="code-inline">request_location</code>) tushuntiring.</p>
+                        <div class="bg-green-500/10 border-l-2 border-green-500 p-3">
+                            <p class="text-green-400 font-bold mb-1 uppercase text-[9px]">O'qitish mantiqi (Tarjimon Bot):</p>
+                            <p class="text-[10px] leading-relaxed">Tarjimon bot qilish uchun Python'ga tashqi kutubxona kerakligini tushuntiring. Ularning e'tiborini aynan <b>pip install googletrans==3.1.0a0</b> buyrug'iga qarating (boshqa versiyalari xato ishlashi mumkin).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 5: Kahoot -->
+            <div class="mb-10 relative">
+                <div class="step-num text-purple-400 border-purple-400">5</div>
+                <div class="task-card border-purple-500/30 p-4 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-gamepad text-purple-400"></i>
+                        <span class="text-sm font-bold text-purple-200">KAHOOT (BILIMNI SINASH)</span>
+                    </div>
+                    <span class="bg-purple-500/20 text-purple-400 text-[10px] font-bold px-2 py-1 rounded">10 daqiqa</span>
+                </div>
+            </div>
+
+            <!-- Block 6: Homework -->
+            <div class="mb-10 relative">
+                <div class="step-num text-pink-500 border-pink-500">6</div>
+                <div class="task-card border-pink-500/30 p-5 rounded-xl cursor-pointer" onclick="this.classList.toggle('task-done')">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-white uppercase text-xs tracking-wider">Uyga vazifani tashlab berish va uni tushuntirish</h3>
+                        <span class="bg-pink-500/20 text-pink-400 text-[10px] font-bold px-2 py-1 rounded">Final</span>
+                    </div>
+                    <div class="text-[11px] text-gray-400 space-y-2">
+                        <p><b>Vazifa:</b> Tarjimon botini to'liq yaratib kelish.</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Foydalanuvchi qanday matn kiritsa ham Googletrans orqali ushlab, tilini inglizchaga o'zgartirishi kerak.</li>
+                            <li>Qo'shimcha tarzda o'quvchilarga yana bitta tilni qo'shib (masalan Rus tilini ham) 2 xil tilda tarjima qaytarishni taklif qilishingiz mumkin.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Errors -->
+        <section class="mt-12 pt-8 border-t border-slate-800">
+            <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2 uppercase tracking-tighter">
+                <i class="fas fa-exclamation-triangle text-yellow-500"></i> Ko'p uchraydigan xatolar
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[11px]">
+                <div class="bg-red-500/5 p-4 rounded-xl border border-red-500/20">
+                    <strong class="text-red-400 block mb-1">FileNotFoundError Xatosi</strong>
+                    <p class="text-gray-500 italic">O'quvchilar ko'pincha rasm/video fayllarini kod turgan fayl (main.py) bilan bitta papkaga joylashtirmaydilar. Bu xato beradi. Ularga doim fayl joylashuvini tekshirishni ayting.</p>
+                </div>
+                <div class="bg-red-500/5 p-4 rounded-xl border border-red-500/20">
+                    <strong class="text-red-400 block mb-1">Request Contact / Location Xatosi</strong>
+                    <p class="text-gray-500 italic"><code>request_contact=True</code> yoki <code>request_location=True</code> buyruqlari <b>faqatgina</b> Default Keyboard (ReplyKeyboardMarkup) bilan ishlaydi. Inline Keyboard da buni ishlatib bo'lmaydi.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-10 text-center text-gray-600 text-[10px] border-t border-slate-900">
+        &copy; 2026 PDP JUNIOR | MENTOR SUPPORT TEAM
+    </footer>
+
+</body>
+</html>
